@@ -1,0 +1,52 @@
+name: "AI Agent Readiness & EU CRA SBOM Check"
+description: "Audit your website's GEO/AI Readiness (llms.txt, robots.txt, agent-card.json) or scan package.json/requirements.txt for EU CRA CVEs in CI."
+author: "Global Visions OÜ"
+branding:
+  icon: "shield"
+  color: "orange"
+
+inputs:
+  mode:
+    description: "Audit mode: 'agent-readiness' (website GEO/llms.txt check) or 'sbom-cve' (package.json / requirements.txt OSV CVE scan)"
+    required: false
+    default: "agent-readiness"
+  site_url:
+    description: "Public https:// website URL to audit when mode=agent-readiness"
+    required: false
+    default: ""
+  manifest_path:
+    description: "Path to package.json or requirements.txt when mode=sbom-cve"
+    required: false
+    default: "package.json"
+  min_score:
+    description: "Minimum passing AI Readiness score (0-100) before failing the check"
+    required: false
+    default: "0"
+  fail_on_cve:
+    description: "Set to 'true' to fail CI if any known OSV vulnerability is detected (mode=sbom-cve)"
+    required: false
+    default: "false"
+
+outputs:
+  score:
+    description: "AI Readiness score (0-100) in agent-readiness mode"
+    value: ${{ steps.run_audit.outputs.score }}
+  grade:
+    description: "Letter grade (A-F) in agent-readiness mode"
+    value: ${{ steps.run_audit.outputs.grade }}
+  vuln_count:
+    description: "Total vulnerabilities found in sbom-cve mode"
+    value: ${{ steps.run_audit.outputs.vuln_count }}
+
+runs:
+  using: "composite"
+  steps:
+    - id: run_audit
+      shell: bash
+      env:
+        GV_MODE: ${{ inputs.mode }}
+        GV_SITE_URL: ${{ inputs.site_url }}
+        GV_MANIFEST_PATH: ${{ inputs.manifest_path }}
+        GV_MIN_SCORE: ${{ inputs.min_score }}
+        GV_FAIL_ON_CVE: ${{ inputs.fail_on_cve }}
+      run: python3 "${{ github.action_path }}/scripts/run_audit.py"
