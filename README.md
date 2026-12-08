@@ -40,5 +40,7 @@ jobs:
 - **€5 EU CRA CycloneDX 1.5 SBOM + Bash Remediation Script**: [globalvisions.it/apps/sbom-cve-auditor](https://globalvisions.it/apps/sbom-cve-auditor/)
 - **10 Live Agent Data APIs (from €0.99) & MCP Server**: [globalvisions.it/agent-data](https://globalvisions.it/agent-data/)
 
+- **Hosted Pay-Per-Event Apify Store Actors (Zero Checkout Friction):** [AI Agent Readiness & GEO Auditor (`$0.05`)](https://apify.com/lrnz/ai-agent-readiness-geo-auditor) · [EU CRA SBOM & CVE Auditor (`$0.05`)](https://apify.com/lrnz/eu-cra-sbom-cve-auditor) · [EU AI Act Art. 50 Classifier (`$0.05`)](https://apify.com/lrnz/eu-ai-act-article-50-classifier) · [All 5 Live Actors at apify.com/lrnz](https://apify.com/lrnz)
+
 ## License
 MIT © Global Visions OÜ
